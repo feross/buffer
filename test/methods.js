@@ -138,3 +138,11 @@ test('buffer.slice out of range', function (t) {
   t.equal((new B('hallo')).slice(10, 2).toString(), '')
   t.end()
 })
+
+test('lastIndexOf returns byte offsets for UTF-16LE', function (t) {
+  const buf = B.from('xayaz', 'utf16le')
+  t.equal(buf.lastIndexOf('a', 6, 'utf16le'), 6)
+  t.equal(buf.lastIndexOf('a', 4, 'ucs2'), 2)
+  t.equal(buf.lastIndexOf('q', 6, 'utf16le'), -1)
+  t.end()
+})
