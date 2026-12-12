@@ -810,7 +810,7 @@ function arrayIndexOf (arr, val, byteOffset, encoding, dir) {
           break
         }
       }
-      if (found) return i
+      if (found) return i * indexSize
     }
   }
 
