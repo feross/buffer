@@ -98,6 +98,16 @@ test('copy() empty buffer with sourceEnd=0', function (t) {
   t.end()
 })
 
+test('copy() returns zero when sourceEnd=0 precedes sourceStart', function (t) {
+  const source = B.from([41, 42])
+  const destination = B.from([43])
+  t.equal(source.copy(destination, 0, 1, 0), 0)
+  t.deepEqual(Array.from(destination), [43])
+  t.equal(source.copy(source, 0, 1, 0), 0)
+  t.deepEqual(Array.from(source), [41, 42])
+  t.end()
+})
+
 test('copy() after slice()', function (t) {
   const source = new B(200)
   const dest = new B(200)

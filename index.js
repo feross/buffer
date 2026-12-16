@@ -1719,6 +1719,7 @@ Buffer.prototype.copy = function copy (target, targetStart, start, end) {
   }
   if (start < 0 || start >= this.length) throw new RangeError('Index out of range')
   if (end < 0) throw new RangeError('sourceEnd out of bounds')
+  if (end === 0) return 0
 
   // Are we oob?
   if (end > this.length) end = this.length
