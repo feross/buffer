@@ -22,6 +22,22 @@ test('replace orphaned utf16 surrogate lead code point', function (t) {
   t.end()
 })
 
+test('replace every utf16 surrogate lead code point at the end of a string', function (t) {
+  const replacement = 'efbfbd'
+  t.equal(new B('\uD800\uD800').toString('hex'), replacement.repeat(2))
+  t.equal(new B('a\uD83D\uD83D\uD83D').toString('hex'), '61' + replacement.repeat(3))
+  t.equal(new B('\uD83D\uDE00\uD83D\uD83D').toString('hex'), 'f09f9880' + replacement.repeat(2))
+  t.equal(B.byteLength('\uD800\uD800'), 6)
+
+  // only whole replacement characters are written
+  const buf = B.alloc(8)
+  t.equal(buf.write('\uD800\uD800'), 6)
+  t.equal(buf.toString('hex'), replacement.repeat(2) + '0000')
+  t.equal(B.alloc(5).write('\uD800\uD800'), 3)
+  t.equal(B.alloc(6, '\uD800\uD800').toString('hex'), replacement.repeat(2))
+  t.end()
+})
+
 test('replace orphaned utf16 surrogate trail code point', function (t) {
   const text = '\uD83D\uDE38' + '\uDCAD' + '\uD83D\uDC4D'
   const buf = new B(text)
