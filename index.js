@@ -2036,6 +2036,9 @@ function utf8ToBytes (string, units) {
     }
   }
 
+  // string ended while the last of several leads was still waiting for a trail
+  if (leadSurrogate && (units -= 3) > -1) bytes.push(0xEF, 0xBF, 0xBD)
+
   return bytes
 }
 
