@@ -53,3 +53,22 @@ test('base64: high byte', function (t) {
   )
   t.end()
 })
+
+test('base64url: encoding', function (t) {
+  t.equal(B.isEncoding('base64url'), true)
+  t.equal(B.from('Hello, world!', 'utf8').toString('base64url'), 'SGVsbG8sIHdvcmxkIQ')
+  t.equal(B.from([251, 255]).toString('base64url'), '-_8')
+  t.equal(B.from([255]).toString('base64url'), '_w')
+  t.end()
+})
+
+test('base64url: decoding', function (t) {
+  t.deepEqual(B.from('SGVsbG8sIHdvcmxkIQ', 'base64url'), B.from('Hello, world!'))
+  t.deepEqual(B.from('-_8', 'base64url'), B.from([251, 255]))
+  t.deepEqual(B.from('-_8=', 'base64url'), B.from([251, 255]))
+  t.equal(B.byteLength('-_8', 'base64url'), 2)
+  const buf = B.alloc(2)
+  t.equal(buf.write('-_8', 'base64url'), 2)
+  t.deepEqual(buf, B.from([251, 255]))
+  t.end()
+})
